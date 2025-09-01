@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Il metodo Toyota</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      color: #111827;
+    }
+
+    header {
+      width: 100%;
+      height: 300px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 4rem;
+      color: red;
+      font-family: 'Avenir Black', sans-serif;
+      font-weight: 900;
+    }
+
+    header p {
+      margin: 10px auto;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    .scopri-link {
+      color: #2563eb;
+      font-size: 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .scopri-link:hover {
+      background: #e2e8f0;
+      transform: translateY(-3px);
+    }
+
+    .arrow {
+      display: inline-block;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .scopri-link:hover .arrow {
+      transform: translateY(5px);
+    }
+
+    main {
+      width: 100%;
+      min-height: calc(100vh - 300px);
+      background: #dcdcdc;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 20px;
+    }
+
+    .gallery img {
+      height: 400px;
+      width: auto;
+      flex-shrink: 0;
+      border-radius: 12px;
+      object-fit: cover;
+      scroll-snap-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    section {
+      background-color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #1f2937;
+    }
+
+    section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto 40px;
+    }
+
+    .info-boxes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .info-box {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 280px;
+      text-align: center;
+    }
+
+    .info-box h3 {
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #dc2626;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+
+    table th, table td {
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      text-align: center;
+    }
+
+    table th {
+      background-color: #f3f4f6;
+    }
+
+    table th:first-child,
+    table td:first-child {
+      background-color: #f3f4f6;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.1rem;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .gallery img {
+        height: 250px;
+      }
+      .info-box {
+        width: 90%;
+      }
+    }
+
+    main::-webkit-scrollbar {
+      display: none;
+    }
+    main {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IL METODO TOYOTA</h1>
+    <p>
+      Il Toyota Production System (TPS) — noto anche come Metodo Toyota — è un modello di organizzazione industriale e gestionale sviluppato dalla Toyota in Giappone. Ha influenzato profondamente la produzione industriale moderna ed è alla base del concetto di Lean Production.
+    </p>
+    <span class="scopri-link" onclick="scrollToOffset()">Scopri di più <span class="arrow">⬇</span></span>
+  </header>
+
+  <main id="main-section">
+    <div class="gallery">
+      <img src="https://www.ultimatecarpage.com/images/car/1320/Toyota-Eagle-GTP-Mk-III-49686.jpg" alt="Toyota 1">
+      <img src="https://motori.money.it/IMG/jpg/toyota-gr-corolla-3.jpg" alt="Toyota GR Corolla">
+      <img src="https://static1.squarespace.com/static/5dddc97c5354152c5156b1f4/5e07d8ed62f19604daa1d28f/60dde824c03e2e529901f3e1/1625157951659/hilux+cover.jpg?format=1500w" alt="Toyota Hilux">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Toyota_Corolla_WRC_01.jpg/1200px-Toyota_Corolla_WRC_01.jpg" alt="Toyota Corolla WRC">
+    </div>
+  </main>
+
+  <section>
+    <h2>Le caratteristiche principali del TPS</h2>
+    <p>
+      Il Toyota Production System si fonda su cinque principi fondamentali:<br>Il <strong>Pull System</strong> produce solo quando il cliente lo richiede, evitando sprechi e sovrapproduzione.<br>L'eliminazione del <strong>MUDA</strong> mira a ridurre attività che non generano valore, come attese o movimenti inutili.<br>Il principio <strong>Just In Time (JIT)</strong> garantisce che ogni componente venga prodotto e consegnato nel momento esatto in cui serve.<br>Il <strong>Jidoka</strong>, o automazione con intervento umano, assicura qualità arrestando la produzione in caso di difetti.<br>Infine, il <strong>Kaizen</strong> promuove il miglioramento continuo, coinvolgendo tutti i livelli aziendali.
+    </p>
+
+    <div class="info-boxes">
+      <div class="info-box">
+        <h3>Pull System</h3>
+        <p>Produzione basata sulla domanda reale per evitare sovrapproduzione.</p>
+      </div>
+      <div class="info-box">
+        <h3>MUDA</h3>
+        <p>Eliminazione degli sprechi che non aggiungono valore.</p>
+      </div>
+      <div class="info-box">
+        <h3>Just In Time</h3>
+        <p>Produzione al momento giusto, riducendo scorte e costi.</p>
+      </div>
+      <div class="info-box">
+        <h3>Jidoka</h3>
+        <p>Automazione con controllo umano per garantire la qualità.</p>
+      </div>
+      <div class="info-box">
+        <h3>Kaizen</h3>
+        <p>Miglioramento continuo con il contributo di tutti.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Confronto con Taylorismo e Fordismo</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Caratteristica</th>
+            <th>Taylorismo</th>
+            <th>Fordismo</th>
+            <th>TPS (Lean Production)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Organizzazione</td>
+            <td>Divisione del lavoro</td>
+            <td>Catena di montaggio</td>
+            <td>Produzione snella e flessibile</td>
+          </tr>
+          <tr>
+            <td>Obiettivo</td>
+            <td>Efficienza operai</td>
+            <td>Produzione di massa</td>
+            <td>Riduzione sprechi e qualità</td>
+          </tr>
+          <tr>
+            <td>Qualità</td>
+            <td>Controllo esterno</td>
+            <td>Controllo finale</td>
+            <td>Qualità integrata (Jidoka)</td>
+          </tr>
+          <tr>
+            <td>Flessibilità</td>
+            <td>Bassa</td>
+            <td>Bassa</td>
+            <td>Alta (Pull e JIT)</td>
+          </tr>
+          <tr>
+            <td>Coinvolgimento operai</td>
+            <td>Minimo</td>
+            <td>Basso</td>
+            <td>Alto (Kaizen)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aziende che applicano il TPS o la Lean Production</h2>
+    <ul>
+      <li>✔ Toyota</li>
+      <li>✔ Honda</li>
+      <li>✔ Nike</li>
+      <li>✔ Intel</li>
+      <li>✔ Boeing</li>
+      <li>✔ General Electric</li>
+    </ul>
+  </section>
+
+  <footer>
+    © <span id="year"></span> - Riccardo Aldo Gianotti
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToOffset() {
+      const target = document.getElementById('main-section');
+      const offset = 400;
+      const targetPosition = target.getBoundingClientRect().top + window.scrollY;
+      const scrollToPosition = targetPosition + offset;
+
+      window.scrollTo({
+        top: scrollToPosition,
+        behavior: 'smooth'
+      });
+    }
+  </script>
+</body>
+</html>
